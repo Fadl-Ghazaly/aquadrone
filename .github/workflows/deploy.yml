@@ -1,0 +1,23 @@
+name: Deploy to FTP Server
+
+on:
+  push:
+    branches:
+      - main # Workflow ini akan otomatis berjalan setiap ada push ke branch 'main'
+
+jobs:
+  ftp-deploy:
+    name: Deploy to Server
+    runs-on: ubuntu-latest
+    steps:
+    - name: 🚚 Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: 📂 Sync files via FTP
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      with:
+        server: ${{ secrets.FTP_SERVER }}
+        username: ${{ secrets.FTP_USERNAME }}
+        password: ${{ secrets.FTP_PASSWORD }}
+        # Default port adalah 21. Anda bisa menambahkan atribut 'port: 21' jika diperlukan.
+        # Anda juga bisa menambahkan server-dir jika ingin deploy ke subfolder tertentu.
