@@ -19,5 +19,6 @@ jobs:
         server: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
+        protocol: ftp
         # Default port adalah 21. Anda bisa menambahkan atribut 'port: 21' jika diperlukan.
         # Anda juga bisa menambahkan server-dir jika ingin deploy ke subfolder tertentu.
